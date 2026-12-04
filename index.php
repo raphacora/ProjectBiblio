@@ -28,7 +28,10 @@
 		</div>
 		<div class="row">
 		   <div class="col-sm-9">
-					carroussel / résultat de la recherche / pages d'admin (ajout d'un livre)
+				<?php 
+					require_once("carousselle.php");
+				
+				?>
 			</div>
 			<div class="col-sm-3">
 

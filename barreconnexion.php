@@ -10,4 +10,7 @@
 		<span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
 		<input id="password" type="password" class="form-control" name="password" placeholder="Password">
 	</div>
+    <div>
+        <input type="submit" name="valid" value="OK">
+    </div>
 </form>
