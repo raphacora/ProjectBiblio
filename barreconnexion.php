@@ -1,5 +1,5 @@
 
-<form>
+<form action="login.php" method="get">
 	<div class="input-group">
         <span class="glyphicon glyphicon-user"></span>
 		<span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>

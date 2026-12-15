@@ -1,4 +1,4 @@
-/* Boutons du carrousel */
+
 .carousel-control-prev,
 .carousel-control-next {
     width: 50px;
@@ -11,7 +11,7 @@
     margin: 0 470px;
 }
 
-/* Flèches blanches */
+
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
     filter: brightness(0) invert(1);
@@ -19,7 +19,7 @@
     height: 22px;
 }
 
-/* Effet au survol */
+
 .carousel-control-prev:hover,
 .carousel-control-next:hover {
     background-color: #000;
