@@ -1,53 +1,70 @@
+<link rel="stylesheet" href="caroussellestylesheet.css">
+<?php
+require_once('connexion.php');
+
+$stmt = $connexion->prepare(
+    "SELECT * FROM livre ORDER BY dateajout DESC LIMIT 3"
+);
+
+$stmt->execute();
+$livres = $stmt->fetchAll(PDO::FETCH_OBJ);
+
+if (count($livres) > 0) {
+?>
+
+<div id="myCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+        <?php foreach ($livres as $i => $livre) { ?>
+            <button type="button"
+                    data-bs-target="#myCarousel"
+                    data-bs-slide-to="<?= $i ?>"
+                    class="<?= $i == 0 ? 'active' : '' ?>"
+                    aria-current="<?= $i == 0 ? 'true' : 'false' ?>"
+                    aria-label="Image <?= $i + 1 ?>">
+            </button>
+        <?php } ?>
+    </div>
+
+    <div class="carousel-inner">
+
+        <?php foreach ($livres as $i => $livre) { ?>
+
+            <div class="carousel-item <?= $i == 0 ? 'active' : '' ?>">
+
+                <img src="img/<?= htmlspecialchars($livre->photo) ?>"
+                     class="d-block w-100"
+                     alt="<?= htmlspecialchars($livre->titre) ?>"
+                     style="height:500px; object-fit:contain;">
+
+            </div>
+
+        <?php } ?>
+
+    </div>
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#myCarousel"
+            data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Précédent</span>
+
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#myCarousel"
+            data-bs-slide="next">
+
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Suivant</span>
+
+    </button>
+
+</div>
 
 <?php
-    require_once('connexion.php');
-
-    $stmt = $connexion->prepare('SELECT * FROM livre ORDER BY dateajout DESC LIMIT 3');
-    $stmt->setFetchMode(PDO::FETCH_OBJ);
-    $stmt->execute();
-
-    echo '<div id="myCarousel" class="carousel slide" data-ride="carousel">
-
-            <!-- Indicators -->
-            <ol class="carousel-indicators">
-                <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-                <li data-target="#myCarousel" data-slide-to="1"></li>
-                <li data-target="#myCarousel" data-slide-to="2"></li>
-            </ol>
-
-            <div class="carousel-inner">';
-
-    $i = 0;
-
-    while($energ = $stmt->fetch()) {
-
-        if($i == 0) {
-            echo '<div class="item active">';
-        } else {
-            echo '<div class="item">';
-        }
-
-        echo '<img src="img/'.$energ->photo.'"
-                   alt="image de '.$energ->titre.'"
-                   style="height: 350px; margin: auto;">';
-
-        echo '</div>';
-
-        $i++;
-    }
-
-    echo '</div>
-
-            <!-- Left and right controls -->
-            <a class="left carousel-control" href="#myCarousel" data-slide="prev">
-                <span class="glyphicon glyphicon-chevron-left"></span>
-                <span class="sr-only">Previous</span>
-            </a>
-
-            <a class="right carousel-control" href="#myCarousel" data-slide="next">
-                <span class="glyphicon glyphicon-chevron-right"></span>
-                <span class="sr-only">Next</span>
-            </a>
-
-        </div>';
+}
 ?>
