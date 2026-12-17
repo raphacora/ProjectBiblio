@@ -36,8 +36,8 @@
 			<div class="col-sm-3">
 
 
-				<?php 
-					require_once('barreconnexion.php');
+				<?php
+					 require_once('barreconnexion.php');	
 				?>
 
 
